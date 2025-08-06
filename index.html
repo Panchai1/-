@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Form</title>
+  <!-- เพิ่ม Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<script>
+   // ชื่อต้องมี2คำขึ้นไป
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('ticketForm');
+        form.addEventListener('submit', function (event) {
+        event.preventDefault(); // ป้องกันการส่งฟอร์ม
+    
+        const name = document.getElementById('name').value.trim();
+        if (name.split(' ').length < 2) {
+            alert('กรุณากรอกชื่อ-นามสกุลอย่างน้อย 2 คำ');
+            return;
+        }
+    
+        // ถ้าผ่านการตรวจสอบ ให้ส่งข้อมูล
+        alert('ข้อมูลถูกส่งเรียบร้อยแล้ว!');
+        form.reset(); // ล้างฟอร์ม
+        });
+    });
+    //เบอร์ไม่เกิน 10 หลักต้องมีตัวเลขเท่านั้น ขึ้นต้นด้วย 0
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('ticketForm');
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // ป้องกันการส่งฟอร์ม
+
+            const password = document.querySelector('input[name="password"]').value.trim();
+            const phoneRegex = /^0\d{9}$/; // เบอร์โทรศัพท์ต้องขึ้นต้นด้วย 0 และมี 10 หลัก
+
+            if (!phoneRegex.test(password)) {
+                alert('กรุณากรอกเบอร์โทรศัพท์ที่ถูกต้อง (10 หลัก เริ่มต้นด้วย 0)');
+                return;
+            }
+
+            // ถ้าผ่านการตรวจสอบ ให้ส่งข้อมูล
+            alert('ข้อมูลถูกส่งเรียบร้อยแล้ว!');
+            form.reset(); // ล้างฟอร์ม
+        });
+    });
+
+    //ถ้าผ่านให้แสดง modal จองตั๋วสำเร็จ จำนวนตั๋วที่จอง และประเภทตั๋ว
+    // เมื่อ DOM โหลดเสร็จแล้ว
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('ticketForm');
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // ป้องกันการส่งฟอร์ม
+
+            const ticketType = form.querySelector('select[name="ticket_type"]').value;
+            const ticketQuantity = form.querySelector('input[name="ticket_quantity"]').value;
+
+            // แสดง modal
+            alert(`จองตั๋วสำเร็จ!\nประเภทตั๋ว: ${ticketType}\nจำนวนตั๋ว: ${ticketQuantity}`);
+            form.reset(); // ล้างฟอร์ม
+        });
+    });
+
+</script>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <form id="ticketForm" class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md space-y-4">
+ <header class="mb-4 bg-gray-800 text-white p-4 rounded-lg shadow-lg w-full max-w-md text-center">
+        <h1 class="text-3xl font-bold text-center">ระบบจองตั๋ว</h1>
+    </header>
+    <div>
+      <label for="name" class="block text-sm font-medium text-gray-700">ชื่อ-นามสกุล</label>
+      <input type="text" name="name" placeholder="กรอกชื่อของคุณ " id="name" required
+        class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-blue-200">
+    </div>
+
+    <div>
+      <label for="password" class="block text-sm font-medium text-gray-700">เบอร์</label>
+      <input type="password" name="password" placeholder="กรอกรหัสผ่าน" required
+        class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-blue-200">
+    </div>
+
+    <div>
+      <label for="ticket_type" class="block text-sm font-medium text-gray-700">เลือกประเภทตั๋ว</label>
+        <select name="ticket_type" required
+            class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-blue-200">
+            <option value="" disabled selected>-- เลือกประเภทตั๋ว --</option>
+            <option value="standard">ตั๋วธรรมดา</option>
+            <option value="vip">ตั๋ว VIP</option>
+            <option value="student">ตั๋วสำหรับนักเรียน</option>
+        </select>
+    </div>
+
+    <div>
+      <label for="ticket_quantity" class="block text-sm font-medium text-gray-700">จำนวนตั๋ว</label>
+      <input type="number" name="ticket_quantity" placeholder="กรอกจำนวน" required
+        class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-blue-200">
+    </div>
+
+    <div class="text-center">
+      <button type="submit"
+        class="mt-4 w-full bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600 transition">ส่งข้อมูล</button>
+    </div>
+  </form>
+</body>
+
+</html>
